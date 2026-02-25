@@ -190,7 +190,11 @@ return (
           <p>
             Score based on content quality,formatting and keyword usage.
           </p>
-          <div style={{ marginTop: "10px", border: "2px solid black", padding: "25px", borderRadius: "8px", backgroundColor: "rgba(255, 255, 255, 0.1)", color: "black", display: flex, justifyContent: "space-around", alignItems: "center", flexWrap: "wrap", gap: "20px" }}>
+           <div style={{marginTop:"12px"}}>
+            <h2>EXECUTIVE SUMMARY</h2>
+            <p style={{ textAlign: "center", fontSize: "18px", fontWeight: "bold"}}>{analysis.summary}</p>
+          </div>
+          <div style={{ marginTop: "10px", border: "2px solid black", padding: "25px", borderRadius: "8px", backgroundColor: "rgba(255, 255, 255, 0.1)", color: "black", display:" flex", justifyContent: "space-around", alignItems: "center", flexWrap: "wrap", gap: "20px" }}>
             <div style={{ padding: "20px", borderRadius: "8px", backgroundColor: "rgba(255, 255, 255, 0.1)", color: "black", width: "40%", boxShadow: "6px 6px 0px rgba(239, 223, 223, 0.8)" }}>
               <h4 style={{ textAlign: "center", fontSize: "18px", fontWeight: "bold" }}>TOP STRENGTHS</h4>
               <div>
@@ -214,7 +218,7 @@ return (
             </div>
 
           </div>
-          
+         
         </div></>
       )}
     </div>

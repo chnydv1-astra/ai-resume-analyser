@@ -5,6 +5,7 @@ import pdfjsWorker from "pdfjs-dist/build/pdf.worker.min?url"
 pdfjslib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
 
+
 function App() {
   const [aiReady,setAiReady] = useState(false);
   const [isLoading,setIsLoading] = useState(false);
@@ -129,27 +130,27 @@ const reset=()=> {
 
 
 return (
-  <div className="app-container">
-    <div className="main-header">
+  <div style={{textAlign:"center", marginTop:"120px", backgroundColor:"cyan", opacity:"0.8", padding:"40px", borderRadius:"8px", width:"80%", marginLeft:"10%",boxShadow:"6px 6px 20px rgba(239, 223, 223, 0.8)"}}>
+    <div >
       <div>
-        <h1> AI RESUME ANALYSER</h1>
-       <p> Upload your pdf resume and get instant AI feedback</p>
+        <h1 style={{fontFamily:"Arial, sans-serif", color:"black",textAlign:"center"}}> AI RESUME ANALYSER</h1>
+       <p style={{color:"black"}}> Upload your pdf resume and get instant AI feedback</p>
       </div>
       {!uploadedFile && (
-        <div className="uploded area">
-          <div className="uploded-zone"> file goes here </div>
-          <h3>
-            upload your resume
+        <div style={{marginTop:"40px", border:"3px solid black", padding:"40px", borderRadius:"8px", backgroundColor:"rgba(255, 255, 255, 0.1)", color:"black"}}>
+          
+          <h3 style={{ textAlign:"center", fontSize:"38px", fontWeight:"bold"}}>
+            Upload Your Resume Here
           </h3>
-          <p>pdf files only</p>
-          <input type="file" accept=".pdf" onChange={handleFileUpload}
+          <p style={{marginTop:"2px"}}>PDF FILES ONLY </p>
+          <input type="file" accept=".pdf" onChange={handleFileUpload} style={{padding:"12px",border:" 3px solid black", borderRadius:"5px",hover:{backgroundColor:"black", color:"white",boxShadow:"6px 6px 0px rgba(239, 223, 223, 0.8)"}, cursor:"pointer"}}
           disabled={!aiReady}
           className="hidden" id="file-upload"/> <label htmlFor="file-upload"></label>
         </div>
       )}
       { isLoading && (
         <div>
-         <div>
+         <div style={{textAlign:"center", marginTop:"120px", backgroundColor:"cyan", opacity:"0.8", padding:"40px", borderRadius:"8px", width:"80%", marginLeft:"10%"}}>
           <div><h3>ANALYSING YOUR RESUME</h3>
            <p>Please wait while the AI reviews your resume...</p>
            </div>
@@ -157,65 +158,64 @@ return (
         </div>
       )}
       { analysis && uploadedFile && (
-        <div> 
-          <div className="file-info-card"> 
-        
-            <div className=""> 
+        <><div style={{ padding: "40px", borderRadius: "8px", backgroundColor: "rgba(255, 255, 255, 0.1)", color: "black" }}>
+          <div className="file-info-card">
+
+            <div>
               <span> File </span>
-          
-              <div> 
+
+              <div>
                 <h3>Analysis Complete</h3>
                 <p>{uploadedFile.name}</p>
               </div>
               <div>
                 <button onClick={reset}>New analysis</button>
-              </div>  
+              </div>
             </div>
           </div>
 
-          <div className="score-card">
-            <div>
-              <span> result </span>
-              <h3>overallScore</h3>
-            </div>  
-            <div>
-              <p>{analysis.overallScore||"7"}</p>
-            </div>
-            <div className={`${
-              parseInt(analysis.overallScore) >= 8? "score-status-excellent": 
-            parseInt(analysis.overallScore) >= 6?"score-status-good":"score-status-improvment"}`}> 
-            <span  > {parseInt(analysis.overallScore) >=8 ? "crazy work man"
-                      :parseInt(analysis.overallScore) >=6? "hmm you are something"
-                      : "You need to improve"}
+          <div>
+            <h3>OverallScore</h3>
+          </div>
+          <div style={{ textAlign: "center", fontSize: "48px", fontWeight: "bold", color: parseInt(analysis.overallScore) >= 8 ? "green" : parseInt(analysis.overallScore) >= 6 ? "orange" : "red" }}>
+            <p>{analysis.overallScore || "7"}</p>
+          </div>
+          <div className={`${parseInt(analysis.overallScore) >= 8 ? "score-status-excellent" :
+            parseInt(analysis.overallScore) >= 6 ? "score-status-good" : "score-status-improvment"}`}>
+            <span> {parseInt(analysis.overallScore) >= 8 ? "Excellent Resume!"
+              : parseInt(analysis.overallScore) >= 6 ? "Good Resume, but there's room for improvement."
+                : "Needs Improvement, consider revising your resume."}
             </span>
-            </div>
+          </div>
           <p>
-            score based on content quality,formatting and keyword usage
+            Score based on content quality,formatting and keyword usage.
           </p>
-        </div>  
-        <div className="strdesc">
-          <span>✔️</span>
-        </div>  
-        <h4>TOP STRENGTHS</h4>
-         <div>     
-          {analysis.strengths.slice(0,3).map
-          ((strengths,index) => (
-            <div key={index}>
-              <span> {strengths}</span>
-            </div>))}
-         </div>
-        <div className="imprdesc">
-          <span>🥸</span>
-        </div>  
-        <h4>improvement</h4>
-         <div>     
-          {analysis.improvements.slice(0,3).map
-          ((improvements,index) => (
-            <div key={index}>
-              <span> {improvements}</span>
-            </div>))}
-         </div>
-        </div>
+          <div style={{ marginTop: "10px", border: "2px solid black", padding: "25px", borderRadius: "8px", backgroundColor: "rgba(255, 255, 255, 0.1)", color: "black", display: flex, justifyContent: "space-around", alignItems: "center", flexWrap: "wrap", gap: "20px" }}>
+            <div style={{ padding: "20px", borderRadius: "8px", backgroundColor: "rgba(255, 255, 255, 0.1)", color: "black", width: "40%", boxShadow: "6px 6px 0px rgba(239, 223, 223, 0.8)" }}>
+              <h4 style={{ textAlign: "center", fontSize: "18px", fontWeight: "bold" }}>TOP STRENGTHS</h4>
+              <div>
+                {analysis.strengths.slice(0, 3).map((strengths, index) => (
+                  <div key={index}>
+
+                    <span> 👌 {strengths}</span>
+                  </div>))}
+              </div>
+            </div>
+            <div style={{ padding: "20px", borderRadius: "8px", backgroundColor: "rgba(255, 255, 255, 0.1)", color: "black", width: "40%", boxShadow: "6px 6px 0px rgba(239, 223, 223, 0.8)" }}>
+              <h4 style={{ textAlign: "center", fontSize: "18px", fontWeight: "bold" }}>IMPROVEMENT</h4>
+              <div>
+                {analysis.improvements.slice(0, 3).map((improvements, index) => (
+                  <div key={index}>
+                    <span> 🚨 {improvements}</span>
+                  </div>))}
+
+              </div>
+
+            </div>
+
+          </div>
+          
+        </div></>
       )}
     </div>
 

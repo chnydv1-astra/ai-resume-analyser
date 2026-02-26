@@ -100,22 +100,20 @@ function App() {
   return (
     <div style={{ minHeight:"100vh", background:"#f4f6f8", fontFamily:"'Segoe UI', sans-serif", color:"#1a1a1a" }}>
 
-      {/* Top bar */}
       <div style={{ background:"#fff", borderBottom:"1px solid #e0e0e0", padding:"16px 32px", display:"flex", alignItems:"center", gap:"10px" }}>
         <span style={{ fontSize:"22px" }}>📄</span>
         <span style={{ fontWeight:700, fontSize:"1.1rem", letterSpacing:"-0.01em" }}>AI Resume Analyser</span>
       </div>
 
-      {/* Main content */}
+     
       <div style={{ maxWidth:"600px", margin:"48px auto", padding:"0 16px" }}>
 
-        {/* Page title */}
         <div style={{ textAlign:"center", marginBottom:"36px" }}>
           <h1 style={{ fontSize:"1.75rem", fontWeight:700, margin:0 }}>AI RESUME ANALYSER</h1>
           <p style={{ marginTop:"8px", color:"#666", fontSize:"0.95rem" }}>Upload your PDF resume and get instant AI feedback</p>
         </div>
 
-        {/* ── Upload ── */}
+       
         {!uploadedFile && !isLoading && (
           <div style={{
             background:"#fff", border:"2px dashed #c5cae9",
@@ -154,7 +152,7 @@ function App() {
           </div>
         )}
 
-        {/* ── Loading ── */}
+        
         {isLoading && (
           <div style={{
             background:"#fff", borderRadius:"12px", padding:"48px 32px",
@@ -172,11 +170,11 @@ function App() {
           </div>
         )}
 
-        {/* ── Results ── */}
+       
         {analysis && uploadedFile && (
           <div style={{ display:"flex", flexDirection:"column", gap:"16px" }}>
 
-            {/* File info */}
+           
             <div style={{
               background:"#fff", border:"1px solid #e0e0e0",
               borderRadius:"12px", padding:"16px 20px",
@@ -202,7 +200,7 @@ function App() {
               </button>
             </div>
 
-            {/* Score card */}
+          
             <div style={{
               background:"#fff", border:"1px solid #e0e0e0",
               borderRadius:"12px", padding:"24px",
@@ -233,8 +231,12 @@ function App() {
                 </div>
               </div>
             </div>
+            <div style={{ background:"#fff", border:"1px solid #e0e0e0", borderRadius:"12px", padding:"24px" }}>
+              <div style={{ display:"flex", alignItems:"center", gap:"8px", marginBottom:"14px" }}>
+            <h2 style={{ fontSize:"16px" }}>EXECUTIVE SUMMARY</h2>
+            <p style={{ fontSize:"0.9rem", color:"#333", lineHeight:1.5 }}>{analysis.summary}</p>
+          </div> </div>
 
-            {/* Strengths */}
             <div style={{ background:"#fff", border:"1px solid #e0e0e0", borderRadius:"12px", padding:"24px" }}>
               <div style={{ display:"flex", alignItems:"center", gap:"8px", marginBottom:"14px" }}>
                 <span style={{ fontSize:"16px" }}>✅</span>
